@@ -1,6 +1,7 @@
 
 using Scalar.AspNetCore;
-using E_commerce_project.Services;
+using E_commerce_project.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace E_commerce_project
 {
@@ -16,7 +17,12 @@ namespace E_commerce_project
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
             builder.Services.AddEndpointsApiExplorer();
-            builder.Services.AddSingleton<IOrderRepository, InMemoryOrderRepository>();
+
+            // Use SQL Server with DefaultConnection from configuration
+            var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+                                   ?? "Server=(localdb)\\MSSQLLocalDB;Database=ECommerceDb;Trusted_Connection=True;MultipleActiveResultSets=true";
+            builder.Services.AddDbContext<ApplicationDbContext>(options =>
+                options.UseSqlServer(connectionString));
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.

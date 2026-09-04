@@ -1,27 +1,34 @@
+using E_commerce_project.models.sup_classes;
+
 namespace E_commerce_project.models.classes
 {
     public class Order
     {
-        public User OrderUser { get; set; }
-        private List<OrderItem> items = new List<OrderItem>();
-        public IReadOnlyList<OrderItem> Items => items.AsReadOnly();
+        public System.Guid Id { get; set; }
+        public Customer OrderUser { get; set; }
+        public List<OrderItem> Items { get; set; } = new List<OrderItem>();
 
         public double Total => CalculateTotal();
 
-        public Order(User user)
+        public Order()
+        {
+            Id = System.Guid.NewGuid();
+        }
+
+        public Order(Customer user) : this()
         {
             OrderUser = user;
         }
 
         public void AddItem(Product product, int quantity)
         {
-            items.Add(new OrderItem(product, quantity));
+            Items.Add(new OrderItem(product, quantity));
         }
 
         public double CalculateTotal()
         {
             double total = 0;
-            foreach (var item in items) total += item.GetSubtotal();
+            foreach (var item in Items) total += item.GetSubtotal();
             return total;
         }
 
@@ -29,7 +36,7 @@ namespace E_commerce_project.models.classes
         {
             OrderUser.DisplayUserType();
             Console.WriteLine("--- Order Items ---");
-            foreach (var item in items)
+            foreach (var item in Items)
             {
                 Console.WriteLine($"{item.ProductItem.Name} x{item.Quantity} - Subtotal: ${item.GetSubtotal()}");
             }
