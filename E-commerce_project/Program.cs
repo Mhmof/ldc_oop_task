@@ -1,4 +1,5 @@
 
+using Carter;
 using Scalar.AspNetCore;
 using E_commerce_project.Data;
 using Microsoft.EntityFrameworkCore;
@@ -12,8 +13,8 @@ namespace E_commerce_project
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
-
-            builder.Services.AddControllers();
+            // Use Carter for modular minimal APIs
+            builder.Services.AddCarter();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
             builder.Services.AddEndpointsApiExplorer();
@@ -36,8 +37,8 @@ namespace E_commerce_project
 
             app.UseAuthorization();
 
-
-            app.MapControllers();
+            // Map Carter modules (minimal APIs)
+            app.MapCarter();
 
             app.Run();
         }
